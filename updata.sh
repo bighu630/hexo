@@ -179,6 +179,10 @@ while read -r article_path; do
 done
 
 
+if [ ! -s "$LOG_FILE" ]; then
+    rm "$LOG_FILE"
+fi
+
 echo "💡 提示:"
 echo "  • 页面更新可能需要1-2分钟生效"
 echo "  • 清除浏览器缓存可立即看到更新 (Ctrl+Shift+R)"
