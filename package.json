@@ -36,6 +36,7 @@
     "instantsearch.js": "^4.82.0",
     "lodash": "^4.17.21",
     "lunr": "^2.3.9",
+    "mermaid": "11.17.2",
     "object-assign": "^4.1.1",
     "parse5": "^7.1.2",
     "partial": "^0.0.7",

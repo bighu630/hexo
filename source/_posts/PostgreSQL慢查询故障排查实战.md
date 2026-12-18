@@ -226,21 +226,38 @@ ssh 10.0.12.47 "sudo systemctl daemon-reload"
 ### 5.1 故障时间线
 
 ```mermaid
-timeline
-    title PostgreSQL慢查询故障时间线
-    section 故障发生
-        17：00 : 监控告警<br>页面加载缓慢
-        17：05 : Kafka出现堆积<br>数据库写入延迟增加
-        17：10 : 数据库CPU达到100%
-    section 排查过程
-        17：15 : 查找当前慢查询<br>"摇人"认领SQL
-        17：30 : 优化已知SQL<br>但CPU未下降
-        17：45 : 分析历史查询统计<br>发现遗留SQL
-        18：00 : 定位执行源<br>找到遗留服务
-    section 解决恢复
-        18：15 : 停止遗留服务<br>CPU开始下降
-        18：30 : 清理服务配置<br>防止再次拉起
-        18：45 : 所有指标恢复正常
+---
+config:
+  flowchart:
+    rankSpacing: 28
+    subGraphTitleMargin:
+      top: 4
+      bottom: 12
+    wrappingWidth: 300
+---
+flowchart TD
+    accTitle: PostgreSQL 慢查询故障时间线
+    subgraph incident["故障发生"]
+        alert["17:00<br/>监控告警，页面加载缓慢"]
+        backlog["17:05<br/>Kafka 出现堆积，数据库写入延迟增加"]
+        spike["17:10<br/>数据库 CPU 达到 100%"]
+        alert --> backlog --> spike
+    end
+    subgraph investigation["排查过程"]
+        queries["17:15<br/>查找当前慢查询，“摇人”认领 SQL"]
+        tuning["17:30<br/>优化已知 SQL，但 CPU 未下降"]
+        history["17:45<br/>分析历史查询统计，发现遗留 SQL"]
+        origin["18:00<br/>定位执行源，找到遗留服务"]
+        queries --> tuning --> history --> origin
+    end
+    subgraph recovery["解决恢复"]
+        stop["18:15<br/>停止遗留服务，CPU 开始下降"]
+        cleanup["18:30<br/>清理服务配置，防止再次拉起"]
+        normal["18:45<br/>所有指标恢复正常"]
+        stop --> cleanup --> normal
+    end
+    spike ~~~ queries
+    origin ~~~ stop
 ```
 
 ### 5.2 根本原因分析

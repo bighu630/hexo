@@ -1,6 +1,7 @@
 'use strict';
 
 const { defaultTreeAdapter: tree, parseFragment, serialize } = require('parse5');
+const { createReadStream } = require('node:fs');
 
 const HTML = 'http://www.w3.org/1999/xhtml';
 const calloutLabels = {
@@ -41,9 +42,14 @@ function formatDiagram(pre) {
   }
 
   const figure = element('figure', 'markdown-diagram');
+  const fallback = element('details', 'markdown-diagram-fallback');
+  const summary = tree.createElement('summary', HTML, []);
   const source = element('pre', 'markdown-diagram-source');
+  tree.insertText(summary, '查看图表源码');
   tree.insertText(source, textContent(code));
-  tree.appendChild(figure, source);
+  tree.appendChild(fallback, summary);
+  tree.appendChild(fallback, source);
+  tree.appendChild(figure, fallback);
   replace(pre, figure);
   return true;
 }
@@ -109,6 +115,17 @@ hexo.extend.filter.register('after_post_render', function (data) {
   }
   return data;
 }, 5);
+
+hexo.extend.generator.register('mermaid-assets', () => [
+  {
+    path: 'js/vendor/mermaid.min.js',
+    data: () => createReadStream(require.resolve('mermaid/dist/mermaid.min.js'))
+  },
+  {
+    path: 'js/vendor/mermaid.LICENSE.txt',
+    data: () => createReadStream(require.resolve('mermaid/LICENSE'))
+  }
+]);
 
 const root = hexo.config.root;
 hexo.extend.injector.register('head_end', `<link rel="stylesheet" href="${root}css/markdown.css">`);
