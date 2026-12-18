@@ -54,20 +54,20 @@ echo "----------------------------------------"
 echo "🧹 清理旧文件..."
 npx hexo clean 2>/dev/null || true
 
-# 预检查：修复可能的配置问题
-echo "🔍 检查配置..."
-if [ -f "_config.volantis.yml" ]; then
-    # 修复颜色配置问题
-    if grep -q "card: '#fff'" _config.volantis.yml; then
-        echo "🛠️  修复颜色配置..."
-        sed -i "s/card: '#fff'/card: '#ffffff'/" _config.volantis.yml
-        sed -i "s/card: '#444'/card: '#444444'/" _config.volantis.yml
-    fi
-
-    # 修复mix函数调用
-    sed -i "s/list_hl: 'mix(\$color-theme, #000, 80)'/list_hl: '#333333'/" _config.volantis.yml
-    sed -i "s/list_hl: 'mix(\$color-theme, #fff, 80)'/list_hl: '#cccccc'/" _config.volantis.yml
-fi
+# # 预检查：修复可能的配置问题
+# echo "🔍 检查配置..."
+# if [ -f "_config.volantis.yml" ]; then
+#     # 修复颜色配置问题
+#     if grep -q "card: '#fff'" _config.volantis.yml; then
+#         echo "🛠️  修复颜色配置..."
+#         sed -i "s/card: '#fff'/card: '#ffffff'/" _config.volantis.yml
+#         sed -i "s/card: '#444'/card: '#444444'/" _config.volantis.yml
+#     fi
+#
+#     # 修复mix函数调用
+#     sed -i "s/list_hl: 'mix(\$color-theme, #000, 80)'/list_hl: '#333333'/" _config.volantis.yml
+#     sed -i "s/list_hl: 'mix(\$color-theme, #fff, 80)'/list_hl: '#cccccc'/" _config.volantis.yml
+# fi
 
 # 生成
 echo "🔨 生成新文件..."
