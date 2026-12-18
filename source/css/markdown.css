@@ -16,26 +16,9 @@
   --markdown-header: rgba(156, 231, 212, 0.13);
 }
 
-:is(article, .article.md) :is(h2, h3, h4, h5, h6) {
-  color: var(--color-text, inherit);
-  font-weight: 700;
-  line-height: 1.4;
-  margin-block: 1.55em 0.6em;
-  scroll-margin-top: 5rem;
-}
-
-:is(article, .article.md) h2 {
-  border-bottom: 1px solid var(--markdown-border);
-  padding-block-end: 0.35em;
-}
-
-:is(article, .article.md) h3 {
-  border-inline-start: 0.2rem solid var(--markdown-accent);
-  padding-inline-start: 0.55em;
-}
-
-:is(article, .article.md) :is(h4, h5, h6) {
-  color: var(--markdown-accent);
+/* Volantis 用标题的 ::before 给固定导航栏留出锚点空间。 */
+.article.md :is(h2, h3, h4):not(.title) {
+  font-weight: 650;
 }
 
 :is(article, .article.md) :is(p, li, td) strong {
