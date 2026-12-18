@@ -445,7 +445,7 @@ custom_css:
     background: transparent 25%
     highlight:
       language: true # show language of codeblock
-      grayscale: true # Enable grayscale effect
+      grayscale: false # Enable grayscale effect
     text_align: # left, right, justify, center
       h1: center
       h2: left
@@ -457,7 +457,7 @@ custom_css:
     h3: 12px # Spacing above H3 (only px unit)
     h4: 8px # Spacing above H4 (only px unit)
     p: 1em # Paragraph spacing between paragraphs
-    line_height: normal # normal, 1.5, 1.75, 2 ...
+    line_height: 1.75 # normal, 1.5, 1.75, 2 ...
   border_radius:
     card: 8px
     codeblock: 4px
@@ -471,9 +471,9 @@ custom_css:
     h4: 1.125rem
     h5: 1rem
     h6: 1rem
-    list: .9375rem
+    list: 1rem
     meta: .875rem
-    code: .8125rem
+    code: .875rem
     footnote: .78125rem
   fontfamily:
     logofont:

@@ -50,7 +50,8 @@ render_drafts: false
 post_asset_folder: false
 relative_link: false
 future: true
-syntax_highlighter: highlightjs
+# 由 Volantis 在浏览器中高亮，Mermaid 围栏会在构建时单独处理。
+syntax_highlighter: ''
 highlight:
   enable: false
   line_number: false
