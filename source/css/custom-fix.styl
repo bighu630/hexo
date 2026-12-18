@@ -1,25 +1,19 @@
 // Custom fix for Stylus color-card error
 // This file overrides the problematic lighten() calls
 
-// Fix for search modal
-#u-search .modal .modal-header
-  background: var(--color-card) !important
-
-// Fix for navbar
+// Fix for search modal & navbar
+#u-search .modal .modal-header,
 .l_header.nav-sub .wrapper
-  background: var(--color-card) !important
+  background: rgba(255, 255, 255, 0.94) !important
 
-// Alternative: use a slightly lighter color without lighten()
-#u-search .modal .modal-header
-  background: rgba(255, 255, 255, 0.95) !important
-
-.l_header.nav-sub .wrapper
-  background: rgba(255, 255, 255, 0.95) !important
-
-// For dark mode
-[data-theme="dark"]
-  #u-search .modal .modal-header
-    background: rgba(68, 68, 68, 0.95) !important
-  
+// Dark mode (matches Volantis color-scheme & system preference)
+[color-scheme="dark"]
+  #u-search .modal .modal-header,
   .l_header.nav-sub .wrapper
-    background: rgba(68, 68, 68, 0.95) !important
+    background: rgba(30, 34, 42, 0.94) !important
+
+@media (prefers-color-scheme: dark)
+  :root:not([color-scheme="light"])
+    #u-search .modal .modal-header,
+    .l_header.nav-sub .wrapper
+      background: rgba(30, 34, 42, 0.94) !important

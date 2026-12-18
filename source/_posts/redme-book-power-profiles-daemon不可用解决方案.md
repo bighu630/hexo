@@ -10,7 +10,6 @@ tags:
 description:
 ---
 
-# redme book power-profiles-daemon 失效问题修复
 
 ## 现象
 

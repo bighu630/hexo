@@ -11,7 +11,6 @@ tags:
 description:
 ---
 
-# ai写项目指北（夹带私货版）
 
 > 最近用ai写项目写爽了，所以有了这篇博客来分享一下用ai写项目的心得
 
@@ -81,9 +80,9 @@ piplus是依照我对程序员（主要是后端开发）这个工作的理解�
 
 看看我们优化了多少次
 
-<div style="display: flex; gap: 12px; align-items: flex-start;">
-  <img src="https://img.whosworld.fun/file/1787639346450_image-20260825142858765.png" alt="image-20260825142858765" style="zoom: 50%;" />
-  <img src="https://img.whosworld.fun/file/1787639366788_image-20260825142921680.png" alt="image-20260825142921680" style="zoom: 50%;" />
+<div class="markdown-gallery" data-cols="2">
+  <img src="https://img.whosworld.fun/file/1787639346450_image-20260825142858765.png" alt="优化迭代记录（一）" />
+  <img src="https://img.whosworld.fun/file/1787639366788_image-20260825142921680.png" alt="优化迭代记录（二）" />
 </div>
 
 当然这些不是关键，关键是怎么和负责人反馈问题和需求
